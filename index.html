@@ -150,8 +150,8 @@ h1,h2,h3,p{margin:0}
 .card-photo .illus{left:12px;bottom:12px;transform:none}
 /* varredura de luz que atravessa a foto quando o card entra na rolagem;
    fica fora da foto (recortada pelo overflow) até o GSAP varrer */
-.card-shine{position:absolute;top:0;bottom:0;left:0;width:48%;z-index:3;pointer-events:none;
-  background:linear-gradient(100deg,transparent 0%,rgba(255,214,140,.30) 35%,rgba(255,255,255,.75) 50%,rgba(255,176,46,.36) 65%,transparent 100%);
+.card-shine{position:absolute;top:0;bottom:0;left:0;width:44%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,214,140,.17) 35%,rgba(255,255,255,.42) 50%,rgba(255,176,46,.20) 65%,transparent 100%);
   transform:translateX(-150%) skewX(-18deg);mix-blend-mode:screen}
 .card-tag{position:absolute;top:12px;left:12px;background:var(--gold);color:#2a1408;font-size:.68rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px;z-index:2}
 .tile{height:250px;display:grid;place-items:center;background:radial-gradient(90% 90% at 50% 20%,#3a2415,var(--coal));text-align:center;padding:20px}
@@ -895,8 +895,8 @@ if(hasGsap && window.ScrollTrigger && !reduced){
       .from(imgs, {scale:1.14, duration:.95, ease:"power2.out",
         stagger:stagger, clearProps:"transform"}, 0)
       .fromTo(list,
-        {boxShadow:"0 0 0 1px rgba(255,176,46,0), 0 16px 42px rgba(255,140,30,0)"},
-        {boxShadow:"0 0 0 1px rgba(255,176,46,.55), 0 16px 42px rgba(255,140,30,.30)",
+        {boxShadow:"0 0 0 1px rgba(255,176,46,0), 0 12px 32px rgba(255,140,30,0)"},
+        {boxShadow:"0 0 0 1px rgba(255,176,46,.30), 0 12px 32px rgba(255,140,30,.16)",
          duration:.38, ease:"sine.inOut", stagger:stagger, yoyo:true, repeat:1,
          clearProps:"boxShadow"}, .08)
       .fromTo(shines, {xPercent:-160, skewX:-18},
