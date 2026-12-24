@@ -206,8 +206,12 @@ h1,h2,h3,p{margin:0}
 .mesa-chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(255,176,46,.14);border:1px solid rgba(255,176,46,.45);color:var(--gold);padding:7px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
 .mesa-chip[hidden]{display:none}
 .closing-cta{margin-top:18px;position:relative;z-index:1}
-/* finalizar pedido: botão fixo embaixo, sempre à mão rolando a página */
+/* finalizar pedido: botão fixo embaixo, só aparece depois do primeiro
+   item no carrinho (body.has-order, ligado no syncOrderUI) */
 .order-bar{position:fixed;left:0;right:0;bottom:calc(12px + var(--bottom-pad));z-index:70;pointer-events:none}
+.order-bar[hidden]{display:none}
+body.has-order .order-bar{animation:bar-in .35s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes bar-in{from{opacity:0;transform:translateY(18px)}}
 .order-bar-btn{pointer-events:auto;display:flex;align-items:center;gap:12px;width:min(560px,100% - 24px);margin-inline:auto;border:0;border-radius:999px;padding:10px 12px 10px 22px;min-height:64px;background:var(--cream);color:#2a1408;text-align:left;box-shadow:0 22px 44px rgba(0,0,0,.55);transition:background .25s,color .25s,transform .15s}
 .order-bar-btn:active{transform:scale(.985)}
 body.has-order .order-bar-btn{background:var(--red);color:#fff}
@@ -519,7 +523,7 @@ footer p{margin:4px 0;line-height:1.55;font-size:.9rem}
   </div>
 </div>
 
-<div class="order-bar" id="orderBar">
+<div class="order-bar" id="orderBar" hidden>
   <button class="order-bar-btn" id="orderBarBtn" type="button" aria-label="Finalizar pedido">
     <span class="order-bar-main"><strong>Finalizar pedido</strong><span id="orderBarSub">Escolha seus lanches no cardápio</span></span>
     <span class="order-bar-total" id="orderBarTotal" hidden></span>
@@ -694,6 +698,7 @@ function orderTotalValue(){ return orderEntries().reduce(function(sum, e){ retur
 
 var mesaChip = document.getElementById("mesaChip");
 var mesaChipNum = document.getElementById("mesaChipNum");
+var orderBar = document.getElementById("orderBar");
 var orderBarBtn = document.getElementById("orderBarBtn");
 var orderBarSub = document.getElementById("orderBarSub");
 var orderBarTotal = document.getElementById("orderBarTotal");
@@ -752,6 +757,7 @@ function syncPickViews(ik){
 function syncOrderUI(){
   var count = orderCount(), total = orderTotalValue();
   document.body.classList.toggle("has-order", count > 0);
+  orderBar.hidden = count === 0;
   orderBarSub.textContent = count > 0
     ? (mesa ? "Mesa " + mesa + " · " : "") + count + (count === 1 ? " item" : " itens") + " no carrinho"
     : (mesa ? "Mesa " + mesa + " · escolha seus lanches" : "Escolha seus lanches no cardápio");
